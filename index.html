@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contract Intelligent Agent — Demo</title>
+
+  <!-- Google fonts + icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --card: #fff;
+      --muted: #687089;
+      --accent: #2574c9;
+      --accent-2: #ffca2b;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --glass: rgba(255,255,255,0.7);
+      --radius: 14px;
+      --shadow: 0 6px 36px 2px rgba(43,142,214,0.10);
+      --input: #f1f5fa;
+    }
+    * { box-sizing: border-box; }
+
+    html, body { height:100%; background:var(--bg); }
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+      background: linear-gradient(180deg,#e3f0ff 0,#f7f9fd 100%);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #14213d 60%, #205087 100%);
+      color: #fff;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      border-right:1px solid rgba(255,255,255,0.04);
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;   /* fills full page height */
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .brand .logo {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2574c9 65%, #64b5f6 100%);
+      box-shadow:0 6px 18px rgba(43,142,214,0.15);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 26px;
+    }
+    .brand h1 { font-size: 20px; margin: 0; }
+    .nav { display: flex; flex-direction: column; gap: 8px; margin-top:10px; }
+    .nav button {
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.92);
+      text-align: left;
+      padding: 12px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      font-size:16px;
+      transition: background .20s, color .18s;
+      outline: 0;
+      position: relative;
+    }
+    .nav button.active, .nav button:focus, .nav button:hover {
+      background: #fff2;
+      color: #ffca2b;
+      box-shadow: 0 2px 14px rgba(255,202,43,.06);
+    }
+    .nav button .fa-solid { width:18px;}
+    .small { font-size: 13px; color: #c7e0f6;}
+    .sidebar footer { margin-top: auto; font-size: 12px; color: #c1cbe6; }
+
+    /* Modern FAB upload shortcut */
+    .fab-upload {
+      display:flex; align-items: center;
+      position: absolute; right: 28px; bottom: 80px; z-index:77;
+      transition:.17s;
+    }
+    .fab-btn {
+      background: linear-gradient(95deg,#2574c9 70%,#ffca2b 110%);
+      border: none;
+      box-shadow: 0 6px 24px rgba(37,116,201,0.17);
+      color: #fff;
+      height:45px;width:45px;
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:25px;
+      transition:transform .21s;
+      cursor:pointer;
+      margin-right:10px;
+      outline: none;
+    }
+    .fab-btn:active { transform: scale(0.98);}
+    .fab-label { background:#fff; color:var(--accent); font-weight:700; border-radius:8px; padding:8px 15px; box-shadow:0 3px 16px rgba(22,34,89,.1); font-size:14px; white-space:nowrap;}
+
+    /* Main */
+    .main {
+      flex:1; padding:32px 34px 28px; display: flex; flex-direction: column; gap:20px; min-width:0;
+      margin-left: 240px;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      animation: fadeIn .55s;
+    }
+    .title { display: flex; flex-direction: column; }
+    .title h2 { margin: 0 0 3px; font-size: 24px; font-weight:700; }
+    .title p { margin: 1px 0 0; color: var(--muted); font-size: 15px; }
+    .main .small-btn { padding: 10px 14px; font-size: 14px; font-weight:600;}
+
+    /* layout grid */
+    .grid {display:grid; grid-template-columns: 1fr 370px; gap:22px; align-items: start;}
+    @media (max-width:1080px) { .grid { grid-template-columns:1fr;} .sidebar{display:none;} .main{padding:22px;} }
+    @media (max-width:700px) { .main {padding:8px;} }
+
+    /* card */
+    .card {
+      background:var(--card); border-radius:var(--radius); padding: 22px 20px 20px 20px;
+      box-shadow: var(--shadow);
+      border:1.5px solid #e5eaf0;
+      animation: fadeInUp .38s;
+    }
+
+    /* upload area - INTERACTIVE */
+    .upload-area {
+      display:flex; flex-direction:column; gap:15px; align-items:center; justify-content:center;
+      border:2.5px dashed #b2d0ed;
+      padding:28px;
+      border-radius:15px;
+      min-height:160px;
+      background:linear-gradient(180deg,rgba(37,116,201,0.05),transparent);
+      position:relative;
+      transition:.13s;
+      cursor: pointer;
+    }
+    .upload-area.dragover, .upload-area:hover {
+      border-color: var(--accent);
+      background:linear-gradient(180deg,rgba(37,116,201,0.09),transparent);
+      box-shadow: 0 0 0 4px #b3d9ff4d;
+    }
+    .upload-area .fa-file-arrow-up { animation: bounceAlt 1.7s infinite; }
+    @keyframes bounceAlt {
+      0%,100% {transform:translateY(0);}
+      14% {transform:translateY(-7px);}
+      30% {transform:translateY(0);}
+    }
+    .upload-area p.compact {
+      font-weight:500; font-size:15px; margin:8px 0 0;
+    }
+    .upload-preview {
+      margin-top: 13px;
+      display: flex;
+      align-items: center;
+      gap:10px;
+      font-size:14px;
+      color:var(--muted);
+      background: #eff4fc;
+      padding:8px 11px;
+      border-radius:7px;
+    }
+    .upload-preview .fa { color:#6faafe;}
+
+    .btn, .small-btn {
+      background:linear-gradient(90deg,var(--accent),#2eaded 65%);
+      color: #fff;
+      border:none;
+      padding:11px 19px;
+      border-radius:11px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:15px;
+      transition: background .16s, box-shadow .17s;
+      outline: none;
+      box-shadow:0 2px 8px #eaf4fd;
+      position:relative;
+      overflow:hidden;
+    }
+    .small-btn { padding:8px 13px; font-size:14px; background:#eaf4fd; color:var(--accent); box-shadow:none; border:1px solid #e4eefb;}
+    .btn.secondary { background:#fff; color:var(--accent); border:1px solid #daebfc;}
+    .btn:after, .btn:focus-visible:after {
+      content:""; display:block;position:absolute;
+      left:50%;top:50%; width:0;height:0;
+      background:rgba(255,255,255,0.38);border-radius:50%;
+      transform:translate(-50%, -50%);
+      pointer-events:none;
+      transition:width .37s, height .37s;
+      z-index:44;
+    }
+    .btn:active:after {
+      width:120px; height:120px;
+      transition:.09s;
+    }
+    .small-btn:active { background: #f4f4fc;}
+
+    /* file meta/progress */
+    .file-meta {
+      display:flex; align-items:center; gap:13px; margin-top:9px;
+      width:100%; justify-content:space-between;
+    }
+    .progress {
+      height:12px; background:#e9f1fc; border-radius:999px; overflow:hidden; margin-top:10px;
+    }
+    .progress > span {
+      display:block; height:100%; width:0%; background: linear-gradient(90deg,#2b8ed6,#66b3e6); transition:width .5s;
+    }
+    /* Extracted metadata */
+    .meta-grid {
+      display:grid; grid-template-columns:repeat(2,1fr); gap:13px; margin-top:10px;
+    }
+    .meta-item {
+      background:linear-gradient(180deg,#fff,#f7fafe);
+      padding:12px 10px 13px 16px;
+      border-radius:10px;
+      border:1px solid #e0eefa;
+      min-height:50px;
+      font-size:16px;
+      box-shadow:0 2px 12px #f1f3fa;
+      position:relative;
+    }
+    .meta-item h4 {margin:0;font-size:14px;color:#2568b6;}
+    .meta-item p {margin:6px 0 0;color:var(--muted);font-size:15px;}
+
+    /* Chat improvement */
+    .chat-wrapper{display:flex; flex-direction:column; height:420px;}
+    .chat-box{
+      flex:1; overflow-y:auto; padding:10px 8px; display:flex; flex-direction:column; gap:9px;
+      background:linear-gradient(180deg,#f7fafc,#fff 45%);
+      border-radius:10px;
+      border:1px solid #e9f1fa;
+      margin-bottom: 1px;
+      scroll-behavior:smooth;
+    }
+    .message{ max-width:78%; padding:10px 13px; border-radius:14px; display:inline-block; font-size:15px;}
+    .message.user{
+      background:#d3f5ff;
+      align-self:flex-end;
+      border-bottom-right-radius:6px;
+      border:1.4px solid #a6d2f1;
+      color: #17395a;
+    }
+    .message.ai{
+      background:#fffbe5;
+      border:1.2px solid #ffecb3;
+      align-self:flex-start;
+    }
+    .meta-line{ font-size:11px; color:var(--muted); margin-top:5px; user-select:none;}
+
+    .chat-input{
+      display:flex; gap:8px; align-items:center; margin-top:7px;
+      background: var(--input);
+      padding: 7px 10px;
+      border-radius: 10px;
+      box-shadow:0 2px 8px #eaf4fd;
+    }
+    .chat-input textarea{
+      flex:1; padding:8px 12px; border-radius:9px; border:1px solid #d5e5f8; min-height:62px; resize:none; font-size:15px; background:#fff;
+    }
+    .chat-input textarea:focus{ outline:2px solid #2b8ed6; border:none;}
+    .sampleQBtn {margin-top:6px;}
+
+    /* toasts, accentuate success/failure */
+    .toast-wrap{
+      position:fixed;right:25px;bottom:19px;display:flex;flex-direction:column;gap:7px;z-index:147;
+      min-width:230px;
+    }
+    .toast{
+      padding:10px 22px; border-radius:12px; color:#fff;
+      box-shadow:0 9px 26px rgba(37,116,201,0.10);
+      font-weight:700; background:var(--success); font-size:15px; position:relative;
+      opacity:0.93;
+      animation:fadeIn .32s;
+    }
+    .toast.error{background:var(--danger);}
+    .toast.success:before{content:"✓ "; font-size:17px;}
+    .toast.error:before{content:"⚠ ";font-size:15px;}
+    @keyframes fadeIn {from{opacity:0;transform:translateY(10px);}to{opacity:0.93;transform:none;}}
+    @keyframes fadeInUp {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+    /* Animations for dashboard */
+    #dashboard, #uploads, #logs { animation: fadeIn .8s;}
+    #dashboard .meta-item { transition:.18s; }
+    #dashboard .meta-item:hover { background:linear-gradient(98deg,#e7f2fd,#fff 89%);}
+    .card > h3 { font-size:18px; font-weight:700; color:var(--accent);}
+    .card > h3 .fa, .meta-item h4 .fa {margin-right:7px;}
+    /* -- Responsive Quick Fixes -- */
+    @media (max-width:500px) {
+      .main, .card {padding:9px;}
+      .meta-grid {grid-template-columns:1fr;}
+      .sidebar {padding:9px; width:100vw;}
+      .brand .logo {width:37px; height:37px;}
+    }
+
+    /* a11y improvement */
+    .nav button:focus-visible,
+    .btn:focus-visible,
+    .small-btn:focus-visible {
+      outline:2px solid #ffca2b;
+      z-index:555 !important;
+    }
+
+    /* Tooltips */
+    .tooltip {
+      position:relative;
+      cursor:pointer;
+    }
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 185px;
+      background: #374151;
+      color: #fff;
+      text-align:left;
+      border-radius:7px;
+      padding:8px 13px;
+      position:absolute;
+      z-index:777;
+      bottom:108%;
+      left:50%;
+      margin-left:-92px;
+      opacity:0; transition:opacity .21s;
+      white-space:normal;
+      font-size:13px;
+    }
+    .tooltip:hover .tooltiptext { visibility:visible; opacity:1;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"><i class="fa-solid fa-scale-balanced"></i></div>
+        <div>
+          <h1>Contract AI</h1>
+          <div class="small">Legal review assistant</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="active tooltip" data-target="upload" onclick="switchTab(event)">
+          <i class="fa-solid fa-upload"></i> Upload
+          <span class="tooltiptext">Upload contract files (PDF, DOCX, TXT).<br>Drag-n-drop supported!</span>
+        </button>
+        <button class="tooltip" data-target="chat" onclick="switchTab(event)">
+          <i class="fa-solid fa-robot"></i> AI Chat
+          <span class="tooltiptext">Ask questions about any uploaded contract.<br>Try "Summarize risks".</span>
+        </button>
+        <button class="tooltip" data-target="dashboard" onclick="switchTab(event)">
+          <i class="fa-solid fa-chart-bar"></i> Dashboard
+          <span class="tooltiptext">View extracted contract parties and key clauses here.</span>
+        </button>
+        <button class="tooltip" data-target="logs" onclick="switchTab(event)">
+          <i class="fa-solid fa-file-lines"></i> Uploads
+          <span class="tooltiptext">All previously uploaded files and download links.</span>
+        </button>
+      </nav>
+      <div style="margin-top:16px">
+        <div class="small">Backend:</div>
+        <div class="small" id="backendStatus">Checking...</div>
+      </div>
+      <div class="fab-upload">
+        <!-- CHANGED: use document.getElementById so it works from HTML -->
+        <button class="fab-btn tooltip" title="Quick upload" onclick="document.getElementById('pickFileBtn').click()">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+        </button>
+        <span class="fab-label">Quick Upload</span>
+      </div>
+      <footer>
+        <div class="small">Demo • Keep confidential documents offline</div>
+      </footer>
+    </aside>
+    <!-- Main -->
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h2><i class="fa-solid fa-robot" style="color:#2574c9;"></i> Contract Intelligent Agent</h2>
+          <p>Instantly upload and extract key details, then chat about contract risks, deadlines, and obligations.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="small-btn tooltip" onclick="showHelp()" tabindex="0">
+            <i class="fa-solid fa-circle-question"></i> How to use
+            <span class="tooltiptext">Quick tips for using every feature</span>
+          </button>
+          <button class="small-btn" id="openUploadsBtn" onclick="switchToUploads()" title="See uploads">
+            <i class="fa-solid fa-upload"></i> Uploads
+          </button>
+        </div>
+      </div>
+      <div class="grid">
+        <section id="leftCol">
+          <!-- Upload card -->
+          <div id="upload" class="card fade-in">
+            <h3 style="margin:0 0 6px"><i class="fa-solid fa-folder-open"></i> Upload Contract</h3>
+            <div class="upload-area" id="dropArea">
+              <div style="text-align:center">
+                <i class="fa-solid fa-file-arrow-up" style="font-size:35px;color:var(--accent)"></i>
+                <p class="compact">Drag & drop your contract here</p>
+                <p class="small">PDF / DOCX / TXT &mdash; max 10 MB</p>
+                <div style="margin-top:10px;">
+                  <button class="btn" id="pickFileBtn"><i class="fa-solid fa-file-import"></i> Choose file</button>
+                </div>
+              </div>
+            </div>
+            <div id="fileInfo" style="display:none;margin-top:12px">
+              <div class="file-meta">
+                <div>
+                  <strong id="fName"></strong>
+                  <div class="small" id="fSize"></div>
+                </div>
+                <div><button class="small-btn" id="cancelUploadBtn">Cancel</button></div>
+              </div>
+              <div class="progress" style="margin-top:10px"><span id="uploadBar"></span></div>
+              <div class="upload-preview" id="uploadPreview" style="display:none;">
+                <i class="fa-solid fa-file-lines"></i> <span id="previewText"></span>
+              </div>
+            </div>
+          </div>
+          <!-- Chat card -->
+          <div id="chat" class="card fade-in" style="margin-top:14px;display:none">
+            <h3 style="margin:0 0 8px"><i class="fa-solid fa-comments"></i> AI Chat</h3>
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+              <div style="flex:1">
+                <select 
+                  id="contextSelect" 
+                  style="width:100%;padding:10px;border-radius:9px;border:1.2px solid #e6eef8;font-size:15px;background:var(--input)">
+                  <option value="">No contract selected (general answers)</option>
+                </select>
+              </div>
+              <div>
+                <button class="btn secondary tooltip" id="clearChatBtn" title="Clear conversation"><i class="fa-solid fa-eraser"></i> Clear</button>
+              </div>
+            </div>
+            <div class="chat-wrapper">
+              <div class="chat-box" id="chatBox"></div>
+              <div class="chat-input">
+                <textarea id="chatInput" placeholder="Ask about obligations, deadlines, risks, party names..." autocomplete="off"></textarea>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <button class="btn" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+                  <button class="small-btn" id="sampleQBtn" title="Insert sample question">Sample</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside id="rightCol">
+          <div id="dashboard" class="card fade-in" style="display:none">
+            <h3 style="margin:0 0 8px"><i class="fa-solid fa-chart-bar"></i> Extracted Information</h3>
+            <div class="meta-grid">
+              <div class="meta-item"><h4><i class="fa-solid fa-user-tie"></i> Party A</h4><p id="partyA">-</p></div>
+              <div class="meta-item"><h4><i class="fa-solid fa-user-group"></i> Party B</h4><p id="partyB">-</p></div>
+              <div class="meta-item"><h4><i class="fa-solid fa-calendar-days"></i> Contract Date</h4><p id="contractDate">-</p></div>
+              <div class="meta-item"><h4><i class="fa-solid fa-hourglass-end"></i> Expiry Date</h4><p id="expiryDate">-</p></div>
+              <div class="meta-item" style="grid-column:1/3"><h4><i class="fa-solid fa-key"></i> Key Clauses</h4><p id="keyClauses">-</p></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:13px">
+              <button class="btn secondary" id="copyMetaBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+              <button class="small-btn" id="downloadBtn" disabled><i class="fa-solid fa-download"></i> Download</button>
+            </div>
+          </div>
+
+          <div id="uploads" class="card fade-in" style="margin-top:14px;display:none">
+            <h3 style="margin:0 0 8px"><i class="fa-solid fa-server"></i> Uploaded Files</h3>
+            <div id="uploadsList"><p class="small">No uploads yet.</p></div>
+          </div>
+
+          <div id="logs" class="card fade-in" style="margin-top:14px;display:none">
+            <h3 style="margin:0 0 8px"><i class="fa-solid fa-clock-rotate-left"></i> Activity</h3>
+            <div id="activityList"><p class="small">No recent activity.</p></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <!-- toasts -->
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script>
+    /* CONFIG */
+    const API_BASE = 'http://localhost:4000';
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+    /* UI elements */
+    const dropArea = document.getElementById('dropArea');
+    const pickFileBtn = document.getElementById('pickFileBtn');
+    const hiddenInput = document.createElement('input');
+    hiddenInput.type = 'file';
+    // CHANGED: .doc removed because backend does NOT allow it
+    hiddenInput.accept = '.pdf,.docx,.txt';
+    const fileInfo = document.getElementById('fileInfo');
+    const fName = document.getElementById('fName');
+    const fSize = document.getElementById('fSize');
+    const uploadBar = document.getElementById('uploadBar');
+    const uploadPreview = document.getElementById('uploadPreview');
+    const previewText = document.getElementById('previewText');
+    const cancelUploadBtn = document.getElementById('cancelUploadBtn');
+    const backendStatus = document.getElementById('backendStatus');
+    const contextSelect = document.getElementById('contextSelect');
+    const chatBox = document.getElementById('chatBox');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const sampleQBtn = document.getElementById('sampleQBtn');
+    const partyA = document.getElementById('partyA');
+    const partyB = document.getElementById('partyB');
+    const contractDate = document.getElementById('contractDate');
+    const expiryDate = document.getElementById('expiryDate');
+    const keyClauses = document.getElementById('keyClauses');
+    const copyMetaBtn = document.getElementById('copyMetaBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const uploadsList = document.getElementById('uploadsList');
+    const activityList = document.getElementById('activityList');
+
+    /* state */
+    let lastFile = null;
+    let lastUploadId = null;
+    let currentUploadXHR = null;
+
+    function toast(msg, type='success') {
+      const wrap = document.getElementById('toastWrap');
+      const t = document.createElement('div');
+      t.className = 'toast ' + (type==='error' ? 'error' : 'success') + ' fade-in';
+      t.innerText = msg;
+      wrap.appendChild(t);
+      setTimeout(()=> { t.style.opacity=0; setTimeout(()=> t.remove(),400) }, 3800);
+    }
+
+    function switchTab(e){
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      const target = e.currentTarget.dataset.target;
+      document.querySelectorAll('#leftCol > .card, #rightCol > .card').forEach(el => el.style.display = 'none');
+      if (target === 'upload') {
+        document.getElementById('upload').style.display = 'block';
+        document.getElementById('chat').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('uploads').style.display = 'none';
+        document.getElementById('logs').style.display = 'none';
+      } else if (target === 'chat') {
+        document.getElementById('chat').style.display = 'block';
+        document.getElementById('upload').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+      } else if (target === 'dashboard') {
+        document.getElementById('dashboard').style.display = 'block';
+        document.getElementById('chat').style.display = 'none';
+      } else if (target === 'logs' || target === 'uploads') {
+        document.getElementById('uploads').style.display = 'block';
+        document.getElementById('logs').style.display = 'block';
+      }
+    }
+    function switchToUploads(){ document.querySelector('.nav button[data-target="logs"]').click(); }
+    function showHelp(){
+      alert('Quick demo:\n\n1) Use "Upload Contract" or the floating + button to upload PDF/DOCX/TXT.\n2) Review extracted metadata in Dashboard.\n3) Use contract context in chat for risk/obligation analysis.\n\n— Simply drag a file to the drop zone for fastest upload!');
+    }
+
+    // Drag & drop
+    (function setupDrag(){
+      ['dragenter','dragover'].forEach(ev => dropArea.addEventListener(ev, (e)=>{ e.preventDefault(); dropArea.classList.add('dragover'); }));
+      ['dragleave','drop'].forEach(ev => dropArea.addEventListener(ev, (e)=>{ e.preventDefault(); dropArea.classList.remove('dragover'); }));
+      dropArea.addEventListener('drop', (e)=> {
+        const files = e.dataTransfer.files;
+        if (files && files.length) handlePickedFile(files[0]);
+      });
+      pickFileBtn.addEventListener('click', ()=> hiddenInput.click());
+      hiddenInput.addEventListener('change', ()=> {
+        if (hiddenInput.files.length) handlePickedFile(hiddenInput.files[0]);
+      });
+    })();
+
+    function handlePickedFile(file){
+      if (!file) return;
+      if (file.size > MAX_FILE_BYTES) { toast('File too large (max 10 MB)', 'error'); return; }
+      lastFile = file;
+      fName.innerText = file.name;
+      fSize.innerText = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+      fileInfo.style.display = 'block';
+      uploadBar.style.width = '0%';
+
+      // File preview (for .txt/.doc/.docx): only filename, but if .txt/short, show lines too.
+      previewText.innerHTML = '';
+      if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
+        const reader = new FileReader();
+        reader.onload = function(e){
+          let lines = (e.target.result || '').toString().split('\n').slice(0,3).join('<br>');
+          previewText.innerHTML = lines.length < 1 ? 'Text file' : lines;
+          uploadPreview.style.display = 'block';
+        };
+        reader.readAsText(file);
+      } else {
+        previewText.innerText = file.name + ' (' + file.type + ')';
+        uploadPreview.style.display = 'block';
+      }
+      // Auto upload
+      uploadFile(file);
+    }
+    cancelUploadBtn.addEventListener('click', ()=> {
+      if (currentUploadXHR) { currentUploadXHR.abort(); currentUploadXHR = null; toast('Upload cancelled', 'error'); }
+      fileInfo.style.display = 'none';
+      uploadPreview.style.display = 'none';
+    });
+
+    function uploadFile(file){
+      const xhr = new XMLHttpRequest();
+      currentUploadXHR = xhr;
+      const fd = new FormData();
+      fd.append('file', file);
+      xhr.open('POST', API_BASE + '/api/upload', true);
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100) + '%';
+          uploadBar.style.width = pct;
+        }
+      };
+      xhr.onload = () => {
+        currentUploadXHR = null;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            const res = JSON.parse(xhr.responseText);
+            if (res && res.id) {
+              lastUploadId = res.id;
+              toast('Uploaded successfully');
+              addUploadToList(res);
+              populateDashboard(res.extracted || {});
+              addContextOption(res.id, file.name);
+              updateActivity('Uploaded: ' + file.name);
+              downloadBtn.disabled = false;
+              downloadBtn.onclick = () => window.open(API_BASE + '/api/file/' + lastUploadId,'_blank');
+            } else {
+              toast('Upload succeeded but no ID returned', 'error');
+            }
+          } catch(e) {
+            toast('Upload returned invalid response', 'error');
+          }
+        } else {
+          toast('Upload failed', 'error');
+          try { const j = JSON.parse(xhr.responseText); console.error(j); } catch(e){}
+        }
+        fileInfo.style.display = 'none';
+        uploadPreview.style.display = 'none';
+      };
+      xhr.onerror = () => {
+        currentUploadXHR = null;
+        toast('Network error during upload', 'error');
+        fileInfo.style.display = 'none';
+        uploadPreview.style.display = 'none';
+      };
+      xhr.send(fd);
+    }
+
+    function addUploadToList(res){
+      uploadsList.innerHTML = '';
+      const item = document.createElement('div');
+      item.style.display='flex';
+      item.style.justifyContent='space-between';
+      item.style.alignItems='center';
+      item.style.padding='8px 0';
+      item.innerHTML = `<div><strong>${res.originalName}</strong><div class="small">${new Date().toLocaleString()}</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="small-btn" onclick="downloadUploaded('${res.id}')"><i class="fa-solid fa-download"></i></button>
+          <button class="small-btn" onclick="selectContext('${res.id}')"><i class="fa-solid fa-check"></i></button>
+        </div>`;
+      uploadsList.appendChild(item);
+    }
+    function downloadUploaded(id){ window.open(API_BASE + '/api/file/' + id,'_blank'); }
+    function selectContext(id){
+      // CHANGED: also enable dashboard download for selected context
+      lastUploadId = id;
+      contextSelect.value = id;
+      downloadBtn.disabled = false;
+      downloadBtn.onclick = () => window.open(API_BASE + '/api/file/' + lastUploadId,'_blank');
+      toast('Selected contract for context');
+    }
+    function updateActivity(text){
+      const el = document.createElement('div'); el.className='small'; el.style.padding='8px 0'; el.innerText = text + ' — ' + new Date().toLocaleTimeString();
+      activityList.prepend(el);
+    }
+    function populateDashboard(extracted){
+      partyA.innerText = (extracted.parties && extracted.parties[0]) || '-';
+      partyB.innerText = (extracted.parties && extracted.parties[1]) || '-';
+      contractDate.innerText = extracted.contractDate || '-';
+      expiryDate.innerText = extracted.expiryDate || '-';
+      keyClauses.innerText = (extracted.keyClauses || []).slice(0,5).join('; ') || '-';
+      document.getElementById('dashboard').style.display = 'block';
+      copyMetaBtn.onclick = () => {
+        const text = `Parties: ${partyA.innerText} | ${partyB.innerText}\nContract Date: ${contractDate.innerText}\nExpiry: ${expiryDate.innerText}\nKey Clauses: ${keyClauses.innerText}`;
+        navigator.clipboard.writeText(text).then(()=> toast('Metadata copied to clipboard'));
+      };
+    }
+    function addContextOption(id, name){
+      if (Array.from(contextSelect.options).some(o=>o.value===id)) return;
+      const opt = document.createElement('option'); opt.value = id; opt.innerText = name;
+      contextSelect.appendChild(opt);
+      contextSelect.value = id;
+    }
+
+    sampleQBtn.addEventListener('click', ()=> {
+      chatInput.value = 'Summarize the main risks in this contract and any termination obligations.';
+    });
+    // Chat send
+    sendBtn.addEventListener('click', async ()=>{
+      const prompt = chatInput.value.trim();
+      if (!prompt) return;
+      appendChat('user', prompt);
+      chatInput.value = '';
+      sendBtn.disabled = true;
+      showTyping(true);
+      try {
+        const body = { prompt };
+        if (contextSelect.value) body.contextId = contextSelect.value;
+        const res = await fetch(API_BASE + '/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type':'application/json' },
+          body: JSON.stringify(body)
+        });
+        const json = await res.json();
+        const text = json.response || json.error || JSON.stringify(json);
+        appendChat('ai', text);
+      } catch (err) {
+        appendChat('ai', 'Error: ' + err.message);
+      } finally {
+        sendBtn.disabled = false;
+        showTyping(false);
+      }
+    });
+    function appendChat(who, text){
+      const el = document.createElement('div');
+      const m = document.createElement('div');
+      m.className = 'message ' + (who==='user' ? 'user' : 'ai');
+      m.innerText = text;
+      const meta = document.createElement('div'); meta.className='meta-line small'; meta.innerText = who==='user' ? 'You • ' + new Date().toLocaleTimeString() : 'AI • ' + new Date().toLocaleTimeString();
+      el.appendChild(m); el.appendChild(meta);
+      chatBox.appendChild(el);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    function showTyping(on){
+      if (on){
+        const typing = document.createElement('div'); typing.id='typingIndicator'; typing.style.alignSelf='flex-start';
+        typing.innerHTML = `<div class="message ai"><i class="fa-solid fa-ellipsis fa-beat" style="opacity:.9"></i> Thinking…</div>`;
+        chatBox.appendChild(typing); chatBox.scrollTop = chatBox.scrollHeight;
+      } else {
+        const t = document.getElementById('typingIndicator'); if (t) t.remove();
+      }
+    }
+    // Clear chat
+    document.getElementById('clearChatBtn').onclick = function() {
+      chatBox.innerHTML = '';
+      chatInput.value = '';
+    };
+
+    async function deleteUploaded(id) {
+  if (!confirm("Delete this file?")) return;
+
+  try {
+    const res = await fetch(API_BASE + "/api/delete/" + id, { method: "DELETE" });
+
+    if (!res.ok) {
+      toast("Failed to delete", "error");
+      return;
+    }
+
+    toast("Deleted");
+
+    // Refresh the uploads list
+    loadUploads();
+
+    // Remove from context dropdown
+    [...contextSelect.options].forEach(opt => {
+      if (opt.value === id) opt.remove();
+    });
+
+    // If this contract was active in chat
+    if (contextSelect.value === id) {
+      contextSelect.value = "";
+      lastUploadId = null;
+    }
+
+  } catch (err) {
+    toast("Network error", "error");
+  }
+}
+
+
+    // Health check/init uploads
+    (async function init(){
+      try {
+        const r = await fetch(API_BASE + '/api/health'); const j = await r.json();
+        backendStatus.innerText = 'Running • ' + new Date(j.time).toLocaleTimeString();
+      } catch(e) {
+        backendStatus.innerText = 'Not reachable • ' + API_BASE;
+      }
+      try {
+        const r2 = await fetch(API_BASE + '/api/uploads'); if (r2.ok){
+          const arr = await r2.json();
+          if (arr.length){
+            uploadsList.innerHTML = '';
+            arr.slice().reverse().forEach(u => {
+              const w = document.createElement('div'); w.style.display='flex'; w.style.justifyContent='space-between'; w.style.alignItems='center'; w.style.padding='8px 0';
+              w.innerHTML = `
+              <div>
+                <strong>${u.originalName}</strong>
+                <div class="small">${new Date(u.createdAt).toLocaleString()}</div>
+              </div>
+
+              <div style="display:flex;gap:8px">
+                <button class="small-btn" onclick="downloadUploaded('${u.id}')">
+                  <i class="fa-solid fa-download"></i>
+                </button>
+
+                <button class="small-btn" onclick="selectContext('${u.id}')">
+                  <i class="fa-solid fa-check"></i>
+                </button>
+
+                <button class="small-btn" onclick="deleteUploaded('${u.id}')">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>`;
+              uploadsList.appendChild(w);
+              addContextOption(u.id, u.originalName);
+            });
+          }
+        }
+      } catch(e){}
+    })();
+    window.downloadUploaded = downloadUploaded;
+    window.selectContext = selectContext;
+    window.switchTab = switchTab;
+    window.switchToUploads = switchToUploads;
+    window.showHelp = showHelp;
+  </script>
+</body>
+</html>

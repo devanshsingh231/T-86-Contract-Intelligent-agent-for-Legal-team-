@@ -1,0 +1,197 @@
+[
+  {
+    "id": "bcff638b-f0f6-41cb-b7f8-22551bddfa06",
+    "originalName": "s1.txt",
+    "storedName": "bcff638b-f0f6-41cb-b7f8-22551bddfa06.txt",
+    "createdAt": "2025-11-29T04:40:08.428565",
+    "extracted": {
+      "parties": [
+        "NovaTech Systems Inc. (\u201cService Provider\u201d)",
+        "Riverstone Technologies Ltd"
+      ],
+      "contractDate": "The Agreement becomes effectiv",
+      "expiryDate": "automatically on July 5, 2024",
+      "keyClauses": [
+        "AGREE",
+        "Agree",
+        "shall",
+        "Agree",
+        "Agree"
+      ],
+      "modelClauses": [
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"DOCUMENT_NAME\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_NAME_OF_THE_CONTRACT",
+          "score": 0.5398430824279785,
+          "start": 0,
+          "end": 17,
+          "text": "SERVICE AGREEMENT"
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"DOCUMENT_NAME\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_NAME_OF_THE_CONTRACT",
+          "score": 0.5127258896827698,
+          "start": 24,
+          "end": 31,
+          "text": "Service"
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"PARTIES\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_TWO_OR_MORE_PARTIES_WHO_SIGNED_THE_CONTRACT",
+          "score": 0.6677383184432983,
+          "start": 122,
+          "end": 143,
+          "text": "NovaTech Systems Inc."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"PARTIES\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_TWO_OR_MORE_PARTIES_WHO_SIGNED_THE_CONTRACT",
+          "score": 0.6596892476081848,
+          "start": 169,
+          "end": 197,
+          "text": "Riverstone Technologies Ltd."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"EXPIRATION_DATE\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_ON_WHAT_DATE_WILL_THE_CONTRACT'S_INITIAL_TERM_EXPIRE?",
+          "score": 0.9023532867431641,
+          "start": 335,
+          "end": 417,
+          "text": "Effective Date\nThe Agreement becomes effective on July 5, 2021 (\u201cEffective Date\u201d)."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"EXPIRATION_DATE\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_ON_WHAT_DATE_WILL_THE_CONTRACT'S_INITIAL_TERM_EXPIRE?",
+          "score": 0.9892221689224243,
+          "start": 431,
+          "end": 605,
+          "text": "piration\nThe Agreement shall remain valid for three (3) years and shall expire automatically on July 5, 2024\n(\u201cExpiration Date\u201d), unless extended by mutual written agreement."
+        }
+      ]
+    }
+  },
+  {
+    "id": "a2d6eb62-f020-4373-be3e-07d4c7f49eeb",
+    "originalName": "s1.txt",
+    "storedName": "a2d6eb62-f020-4373-be3e-07d4c7f49eeb.txt",
+    "createdAt": "2025-11-29T04:40:40.136230",
+    "extracted": {
+      "parties": [
+        "NovaTech Systems Inc. (\u201cService Provider\u201d)",
+        "Riverstone Technologies Ltd"
+      ],
+      "contractDate": "The Agreement becomes effectiv",
+      "expiryDate": "automatically on July 5, 2024",
+      "keyClauses": [
+        "AGREE",
+        "Agree",
+        "shall",
+        "Agree",
+        "Agree"
+      ],
+      "modelClauses": [
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"DOCUMENT_NAME\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_NAME_OF_THE_CONTRACT",
+          "score": 0.5398430824279785,
+          "start": 0,
+          "end": 17,
+          "text": "SERVICE AGREEMENT"
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"DOCUMENT_NAME\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_NAME_OF_THE_CONTRACT",
+          "score": 0.5127258896827698,
+          "start": 24,
+          "end": 31,
+          "text": "Service"
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"PARTIES\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_TWO_OR_MORE_PARTIES_WHO_SIGNED_THE_CONTRACT",
+          "score": 0.6677383184432983,
+          "start": 122,
+          "end": 143,
+          "text": "NovaTech Systems Inc."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"PARTIES\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_TWO_OR_MORE_PARTIES_WHO_SIGNED_THE_CONTRACT",
+          "score": 0.6596892476081848,
+          "start": 169,
+          "end": 197,
+          "text": "Riverstone Technologies Ltd."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"EXPIRATION_DATE\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_ON_WHAT_DATE_WILL_THE_CONTRACT'S_INITIAL_TERM_EXPIRE?",
+          "score": 0.9023532867431641,
+          "start": 335,
+          "end": 417,
+          "text": "Effective Date\nThe Agreement becomes effective on July 5, 2021 (\u201cEffective Date\u201d)."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"EXPIRATION_DATE\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_ON_WHAT_DATE_WILL_THE_CONTRACT'S_INITIAL_TERM_EXPIRE?",
+          "score": 0.9892221689224243,
+          "start": 431,
+          "end": 605,
+          "text": "piration\nThe Agreement shall remain valid for three (3) years and shall expire automatically on July 5, 2024\n(\u201cExpiration Date\u201d), unless extended by mutual written agreement."
+        }
+      ]
+    }
+  },
+  {
+    "id": "47b2a15f-3653-458a-80f6-753df59fc1ec",
+    "originalName": "s1.txt",
+    "storedName": "47b2a15f-3653-458a-80f6-753df59fc1ec.txt",
+    "createdAt": "2025-11-29T04:43:35.324106",
+    "extracted": {
+      "parties": [
+        "NovaTech Systems Inc. (\u201cService Provider\u201d)",
+        "Riverstone Technologies Ltd"
+      ],
+      "contractDate": "The Agreement becomes effectiv",
+      "expiryDate": "automatically on July 5, 2024",
+      "keyClauses": [
+        "AGREE",
+        "Agree",
+        "shall",
+        "Agree",
+        "Agree"
+      ],
+      "modelClauses": [
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"DOCUMENT_NAME\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_NAME_OF_THE_CONTRACT",
+          "score": 0.5398430824279785,
+          "start": 0,
+          "end": 17,
+          "text": "SERVICE AGREEMENT"
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"DOCUMENT_NAME\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_NAME_OF_THE_CONTRACT",
+          "score": 0.5127258896827698,
+          "start": 24,
+          "end": 31,
+          "text": "Service"
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"PARTIES\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_TWO_OR_MORE_PARTIES_WHO_SIGNED_THE_CONTRACT",
+          "score": 0.6677383184432983,
+          "start": 122,
+          "end": 143,
+          "text": "NovaTech Systems Inc."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"PARTIES\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_THE_TWO_OR_MORE_PARTIES_WHO_SIGNED_THE_CONTRACT",
+          "score": 0.6596892476081848,
+          "start": 169,
+          "end": 197,
+          "text": "Riverstone Technologies Ltd."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"EXPIRATION_DATE\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_ON_WHAT_DATE_WILL_THE_CONTRACT'S_INITIAL_TERM_EXPIRE?",
+          "score": 0.9023532867431641,
+          "start": 335,
+          "end": 417,
+          "text": "Effective Date\nThe Agreement becomes effective on July 5, 2021 (\u201cEffective Date\u201d)."
+        },
+        {
+          "label": "HIGHLIGHT_THE_PARTS_(IF_ANY)_OF_THIS_CONTRACT_RELATED_TO_\"EXPIRATION_DATE\"_THAT_SHOULD_BE_REVIEWED_BY_A_LAWYER._DETAILS:_ON_WHAT_DATE_WILL_THE_CONTRACT'S_INITIAL_TERM_EXPIRE?",
+          "score": 0.9892221689224243,
+          "start": 431,
+          "end": 605,
+          "text": "piration\nThe Agreement shall remain valid for three (3) years and shall expire automatically on July 5, 2024\n(\u201cExpiration Date\u201d), unless extended by mutual written agreement."
+        }
+      ]
+    }
+  }
+]
